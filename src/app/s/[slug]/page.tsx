@@ -68,9 +68,9 @@ export default async function AppSite({ params }: Props) {
     <>
       <TopBar>
         <a className="brand" href="#top"><AppIcon app={app} />{app.name}</a>
-        <nav className="nav"><a href={`https://${ROOT}`}>All apps</a><ThemeButton /></nav>
+        <nav className="nav"><a href={`https://${ROOT}`}>All apps</a><ThemeButton />{special && latest && <a className="btn small topget" href={latest.files[0].url}>Download</a>}</nav>
       </TopBar>
-      <main id="top">
+      <main id="top" className={special ? "compact" : undefined}>
         {special ? <><ClipoHero>{say}</ClipoHero><ClipoStory /></> : (
           <Scene tint={app.color} className="hero generic">
             <div className="wrap over"><div className="say">{say}</div>
@@ -97,7 +97,7 @@ export default async function AppSite({ params }: Props) {
           {special ? <ClipoInstall /> : app.steps.length > 0 && (
             <section className="sec" id="install"><h2>How to install</h2><Steps steps={app.steps} name={app.name} slug={app.slug} /></section>
           )}
-          {versions.length > (special ? 1 : 0) && (
+          {!special && versions.length > 0 && (
             <section className="sec vers"><h2>Versions</h2>
               {versions.map((v) => (
                 <article key={v.version}>
@@ -106,7 +106,7 @@ export default async function AppSite({ params }: Props) {
                   <ul>{v.files.map((f) => <li key={f.url}><a href={f.url}>{f.name}</a> <small>{size(f.size)}</small></li>)}</ul>
                 </article>
               ))}
-              {!special && hashes.length > 0 && (
+              {hashes.length > 0 && (
                 <details><summary>Check your download (SHA-256)</summary>
                   {hashes.map((f) => <p key={f.url}>{f.name}<br /><code>{f.sha256}</code></p>)}
                 </details>
@@ -120,7 +120,7 @@ export default async function AppSite({ params }: Props) {
           </Scene>
         )}
       </main>
-      <footer className="foot"><div className="wrap"><a href="https://mahmudulmashrafe.com">Made by Mahmudul Mashrafe</a>{app.sourceUrl && <a href={app.sourceUrl}>Source code</a>}</div></footer>
+      <footer className="foot"><div className="wrap"><a href="https://mahmudulmashrafe.com">Made by Mahmudul Mashrafe</a>{special && app.releasesRepo && <a href={`https://github.com/${app.releasesRepo}/releases`}>All versions</a>}{app.sourceUrl && <a href={app.sourceUrl}>Source code</a>}</div></footer>
     </>
   );
 }

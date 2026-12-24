@@ -132,18 +132,21 @@ button.tile:hover img { scale: 1.12; }
 .playbig span { display: grid; place-items: center; width: clamp(3.25rem, 6vw, 5rem); aspect-ratio: 1; border-radius: 50%; background: #17110a; color: #ffb250; padding-left: .25rem; transition: scale .3s cubic-bezier(.2,1.6,.4,1); }
 .playbig:hover span { scale: 1.12; }
 .playbig:focus-visible { outline-offset: -8px; border-radius: 1.75rem; }
-.guide { list-style: none; padding: 0; margin-top: clamp(2rem, 4vw, 3.25rem); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: clamp(2.25rem, 4vw, 3.25rem) clamp(1rem, 2vw, 1.75rem); }
-.guide button { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 1.1rem; overflow: hidden; cursor: pointer; background: #e0a06a; }
-.guide button:focus-visible { outline: 3px solid var(--fg); border-radius: 1.1rem; }
+.guide { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.75rem 1.25rem; }
+.guide ol { display: contents; list-style: none; }
+.guide .film { grid-column: span 9; grid-row: span 2; align-self: start; border-radius: 1.25rem; }
+.guide li { grid-column: span 3; }
+.guide li button { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 1.1rem; overflow: hidden; cursor: pointer; background: #e0a06a; }
+.guide li button:focus-visible { outline: 3px solid var(--fg); border-radius: 1.1rem; }
 .guide img { width: 100%; height: auto; transition: scale .7s cubic-bezier(.2,.8,.2,1); }
-.guide button:hover img { scale: 1.04; }
+.guide li button:hover img { scale: 1.04; }
 .guide .cue { display: flex; align-items: center; gap: .45rem; right: .8rem; bottom: .8rem; opacity: 0; transition: opacity .2s; }
-.guide button:hover .cue, .guide button:focus-visible .cue { opacity: 1; }
+.guide li button:hover .cue, .guide li button:focus-visible .cue { opacity: 1; }
 .guide [data-now="true"], .guide li[data-now="true"] button { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px #ff9a2e; }
 .guide li[data-now="true"] { box-shadow: none; }
-.guide h3 { display: flex; gap: .75rem; align-items: center; margin-top: 1.1rem; font-size: 1.2rem; }
-.guide .num { width: 2rem; height: 2rem; flex: none; }
-.guide p { color: var(--mute); margin-top: .5rem; max-width: 42ch; }
+.guide h3 { display: flex; gap: .75rem; align-items: center; margin-top: .75rem; font-size: 1.08rem; }
+.guide .num { width: 1.7rem; height: 1.7rem; flex: none; font-size: .9rem; }
+.guide p { color: var(--mute); margin-top: .3rem; font-size: 1rem; line-height: 1.45; max-width: 42ch; }
 
 /* Pictures you can press */
 .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(2.5rem, 5vw, 4rem) clamp(1rem, 2vw, 1.75rem); padding-top: clamp(4rem, 9vw, 7.5rem); }
@@ -295,6 +298,19 @@ progress { width: 100%; height: .7rem; accent-color: var(--fg); }
 .lone h1 { font-size: clamp(2rem, 5vw, 3.25rem); }
 
 @media (min-width: 60.01rem) and (max-width: 78rem) { .clipo .say .about { max-width: 25ch; } }
+/* ClipoMac's page is kept short */
+.compact .bento { padding-top: clamp(2rem, 4vw, 3.25rem); row-gap: 1.75rem; }
+.compact .frame { height: clamp(17rem, 25vw, 20rem); border-radius: 1.25rem; }
+.compact .bento figcaption { padding-top: .8rem; }
+.compact .bento h3 { font-size: 1.2rem; }
+.compact .bento figcaption p { margin-top: .2rem; }
+.compact .sec { padding-top: clamp(2.5rem, 5vw, 4rem); }
+.compact .sec > h2 { margin-bottom: 1.25rem; }
+@media (min-width: 60.01rem) { .compact .act-lock .pic { object-position: 50% 30%; } .compact .act-lock .glass { top: auto; bottom: 1.1rem; } }
+.compact ~ .foot { margin-top: 3.5rem; }
+.topget { display: none; }
+.top[data-solid="true"] .topget { display: inline-flex; }
+
 @media (max-width: 60rem) {
   .hero .over { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; padding-top: 5rem; }
   .say { margin-top: 1rem; justify-self: start; }
@@ -311,11 +327,13 @@ progress { width: 100%; height: .7rem; accent-color: var(--fg); }
   .clipo .tile:nth-child(1) { left: 4% !important; top: 22% !important; } .clipo .tile:nth-child(2) { left: 76% !important; top: 14% !important; }
   .clipo .tile:nth-child(3) { left: 73% !important; top: 47% !important; } .clipo .tile:nth-child(4) { left: 3% !important; top: 52% !important; }
   .clipo .tile:nth-child(6) { left: 43% !important; top: 63% !important; }
-  .bento figure, .bento .wide { grid-column: 1 / -1; }
-  .frame { height: clamp(20rem, 84vw, 32rem); }
+  .guide .film { grid-column: 1 / -1; grid-row: auto; }
+  .guide li { grid-column: span 6; }
+  .bento figure, .bento .wide { grid-column: span 6; }
   .show .shot { max-width: 88vw; }
 }
 @media (max-width: 46rem) {
+  .bento figure, .bento .wide, .guide li { grid-column: 1 / -1; }
   .playbig b { position: absolute; clip-path: inset(50%); }
   .apps li { grid-template-columns: minmax(0, 1fr); }
   .photo .scene { height: 76vw; }

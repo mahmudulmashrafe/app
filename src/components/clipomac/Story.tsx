@@ -32,7 +32,7 @@ function Vault() {
         <span className="glass">{SECRETS.map((c, i) => <Row key={c.text} clip={c} locked={text(c.text, i)} />)}</span>
         <span className="cue">{open ? "Lock it" : "Unlock it"}</span>
       </button>
-      <figcaption><h3>Locked until you open it</h3><p>Every clip is sealed with AES-256-GCM. The key stays in your macOS Keychain, so the files on disk are unreadable.</p></figcaption>
+      <figcaption><h3>Locked until you open it</h3><p>Every clip is encrypted. The key stays in your macOS Keychain.</p></figcaption>
     </figure>
   );
 }
@@ -58,7 +58,7 @@ function Keys() {
         <span className="glass menu" data-open={open}><Row clip={{ kind: "text", text: "Your last copy" }} end={<kbd>⌘1</kbd>} /><Row clip={{ kind: "link", text: "The one before" }} end={<kbd>⌘2</kbd>} /></span>
         <span className="cue">Press ⇧⌘V</span>
       </button>
-      <figcaption><h3>Three keys away</h3><p>Open it from any app, move with the arrows and pick with Return. No mouse needed.</p></figcaption>
+      <figcaption><h3>Three keys away</h3><p>Open it from any app and pick with the arrow keys.</p></figcaption>
     </figure>
   );
 }
@@ -76,7 +76,7 @@ function Pinned() {
         </span>
         <span className="cue">{cleared ? "Bring them back" : "Clear old clips"}</span>
       </button>
-      <figcaption><h3>Pin what you reuse</h3><p>Old clips clear out after 1, 7, 30 or 90 days. Pinned ones always stay.</p></figcaption>
+      <figcaption><h3>Pin what you reuse</h3><p>Old clips clear out by themselves. Pinned ones stay.</p></figcaption>
     </figure>
   );
 }

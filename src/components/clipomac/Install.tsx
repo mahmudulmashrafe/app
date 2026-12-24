@@ -5,11 +5,11 @@ import { Play } from "lucide-react";
 // Start times match public/install/install.mp4.
 const STEPS = [
   { at: 2.7, title: "Open the download", text: "Double-click ClipoMac.dmg, then double-click Install ClipoMac." },
-  { at: 6.9, title: "If macOS blocks it, click Done", text: "macOS shows this because Apple hasn’t checked ClipoMac yet. If you don’t see it, skip to step 4." },
-  { at: 10.5, title: "Click Open Anyway", text: "Open System Settings, then Privacy & Security, and scroll down to Security. Confirm with Touch ID or your password." },
-  { at: 18.9, title: "Click Continue", text: "The setup assistant opens and shows what ClipoMac does." },
-  { at: 22.6, title: "Click Install", text: "The settings are already chosen for you. Change them here if you like." },
-  { at: 31.6, title: "Click Open ClipoMac", text: "The paperclip appears in your menu bar. Press ⇧⌘V to open it any time." },
+  { at: 6.9, title: "If macOS blocks it, click Done", text: "Apple hasn’t checked ClipoMac yet. No message? Skip to step 4." },
+  { at: 10.5, title: "Click Open Anyway", text: "In System Settings, open Privacy & Security and scroll down. Then confirm with your password." },
+  { at: 18.9, title: "Click Continue", text: "The setup assistant opens by itself." },
+  { at: 22.6, title: "Click Install", text: "The settings are already chosen for you." },
+  { at: 31.6, title: "Click Open ClipoMac", text: "Find the paperclip in your menu bar, or press ⇧⌘V." },
 ];
 
 export function ClipoInstall() {
@@ -26,6 +26,7 @@ export function ClipoInstall() {
   return (
     <section className="sec install" id="install">
       <h2>How to install</h2>
+      <div className="guide">
       <div className="film">
         <video ref={video} src="/install/install.mp4" poster="/install/poster.webp" width={1440} height={900} preload="none" muted playsInline controls={started}
           aria-label="Installing ClipoMac in six steps. The same steps are written below."
@@ -33,7 +34,7 @@ export function ClipoInstall() {
           onTimeUpdate={(e) => { const t = e.currentTarget.currentTime; setNow(t >= 36.3 ? -1 : STEPS.findLastIndex((s) => t >= s.at - 0.05)); }} />
         {!started && <button type="button" className="playbig" onClick={() => play(0)}><span><Play size={30} fill="currentColor" aria-hidden /></span><b>Watch the install, 44 seconds</b></button>}
       </div>
-      <ol className="guide">
+      <ol>
         {STEPS.map((s, i) => (
           <li key={s.at} data-now={i === now}>
             <button type="button" onClick={() => play(s.at, true)} aria-label={`Play step ${i + 1} in the video`}>
@@ -45,6 +46,7 @@ export function ClipoInstall() {
           </li>
         ))}
       </ol>
+      </div>
     </section>
   );
 }
