@@ -48,15 +48,19 @@ export default async function AppSite({ params }: Props) {
   const special = app.slug === "clipomac";
   const shot = app.screenshots[0];
   const gallery = special ? app.screenshots : app.screenshots.slice(1);
+  // A short description sits under the download. A long one gets its own section below.
+  const short = app.description.length > 0 && app.description.length <= 220;
   const say = (
     <>
+      <AppIcon app={app} />
       <h1 style={{ "--len": Math.max(5, app.name.length) } as CSSProperties}>{app.name}</h1>
-      <p className="tag">{app.tagline}</p>
       {latest
         ? <Download files={latest.files} facts={facts} hasSteps={app.steps.length > 0} />
         : <div className="get">{app.releasesRepo
             ? <a className="btn big" href={`https://github.com/${app.releasesRepo}/releases`}>See downloads on GitHub</a>
             : <p className="facts">The first version is on its way.</p>}</div>}
+      <p className="tag">{app.tagline}</p>
+      {short && <p className="about">{app.description}</p>}
     </>
   );
   return (
@@ -69,11 +73,11 @@ export default async function AppSite({ params }: Props) {
         {special ? <><ClipoHero>{say}</ClipoHero><ClipoStory /></> : (
           <Scene tint={app.color} className="hero generic">
             <div className="wrap over"><div className="say">{say}</div>
-              <div className="show">{shot ? <img className="shot" src={shot} alt={`${app.name} on screen`} /> : <AppIcon app={app} />}</div></div>
+              {shot && <div className="show"><img className="shot" src={shot} alt={`${app.name} on screen`} /></div>}</div>
           </Scene>
         )}
         <div className="wrap">
-          {app.description && <p className="lead">{app.description}</p>}
+          {app.description && !short && <p className="lead">{app.description}</p>}
           {gallery.length > 0 && (
             <section className="sec"><h2>On screen</h2>
               <div className="shots" tabIndex={0} role="region" aria-label="Screenshots">

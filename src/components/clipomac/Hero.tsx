@@ -16,9 +16,9 @@ const TILES: { kind: Kind; img: string; label: string; text: string; x: number; 
   { kind: "text", img: "text", label: "Text", text: "Thanks! I’ll send the final version tonight.", x: 33.5, y: 46, size: 8.2, depth: 34 },
   { kind: "link", img: "link", label: "Link", text: "https://mahmudulmashrafe.com", x: 60.5, y: 14, size: 6.6, depth: 24 },
   { kind: "image", img: "image", label: "Image", text: "Image  1440 × 900", x: 63, y: 60, size: 8.8, depth: 44 },
-  { kind: "code", img: "code", label: "Code", text: "const total = items.map(i => i.price)", x: 34, y: 71, size: 7.6, depth: 40 },
+  { kind: "code", img: "code", label: "Code", text: "const total = items.map(i => i.price)", x: 38, y: 79, size: 7.6, depth: 40 },
   { kind: "number", img: "number", label: "Number", text: "12,450.00", x: 49, y: 11, size: 4.8, depth: 18 },
-  { kind: "color", img: "color", label: "Color", text: "#F59E0B", x: 48.5, y: 82, size: 6, depth: 52 },
+  { kind: "color", img: "color", label: "Color", text: "#F59E0B", x: 52, y: 76, size: 6, depth: 52 },
 ];
 const FILTERS = {
   All: () => true,
