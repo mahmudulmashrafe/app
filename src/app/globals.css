@@ -124,6 +124,27 @@ button.tile:hover img { scale: 1.12; }
 .apps .host { display: table; margin-top: .9rem; font-weight: 700; overflow-wrap: anywhere; }
 .apps .btn { margin-top: 1.5rem; }
 
+/* ClipoMac's install film and step pictures */
+.film { position: relative; border-radius: 1.75rem; overflow: hidden; background: #e0a06a; }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; }
+.playbig { position: absolute; inset: 0; border: 0; background: none; cursor: pointer; color: #17110a; font-weight: 700; font-size: clamp(1rem, 1.6vw, 1.2rem); display: flex; align-items: flex-end; gap: 1rem; padding: clamp(1rem, 3vw, 2.25rem); }
+.playbig { align-items: center; align-content: flex-end; flex-wrap: wrap; }
+.playbig span { display: grid; place-items: center; width: clamp(3.25rem, 6vw, 5rem); aspect-ratio: 1; border-radius: 50%; background: #17110a; color: #ffb250; padding-left: .25rem; transition: scale .3s cubic-bezier(.2,1.6,.4,1); }
+.playbig:hover span { scale: 1.12; }
+.playbig:focus-visible { outline-offset: -8px; border-radius: 1.75rem; }
+.guide { list-style: none; padding: 0; margin-top: clamp(2rem, 4vw, 3.25rem); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: clamp(2.25rem, 4vw, 3.25rem) clamp(1rem, 2vw, 1.75rem); }
+.guide button { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 1.1rem; overflow: hidden; cursor: pointer; background: #e0a06a; }
+.guide button:focus-visible { outline: 3px solid var(--fg); border-radius: 1.1rem; }
+.guide img { width: 100%; height: auto; transition: scale .7s cubic-bezier(.2,.8,.2,1); }
+.guide button:hover img { scale: 1.04; }
+.guide .cue { display: flex; align-items: center; gap: .45rem; right: .8rem; bottom: .8rem; opacity: 0; transition: opacity .2s; }
+.guide button:hover .cue, .guide button:focus-visible .cue { opacity: 1; }
+.guide [data-now="true"], .guide li[data-now="true"] button { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px #ff9a2e; }
+.guide li[data-now="true"] { box-shadow: none; }
+.guide h3 { display: flex; gap: .75rem; align-items: center; margin-top: 1.1rem; font-size: 1.2rem; }
+.guide .num { width: 2rem; height: 2rem; flex: none; }
+.guide p { color: var(--mute); margin-top: .5rem; max-width: 42ch; }
+
 /* It knows what you copied */
 .guess { padding-top: clamp(4.5rem, 10vw, 8.5rem); text-align: center; }
 .guess h2 { font-size: clamp(2.1rem, 5vw, 4rem); font-weight: 700; letter-spacing: -.05em; }
@@ -309,6 +330,7 @@ progress { width: 100%; height: .7rem; accent-color: var(--fg); }
   .show .shot { max-width: 88vw; }
 }
 @media (max-width: 46rem) {
+  .playbig b { position: absolute; clip-path: inset(50%); }
   .apps li { grid-template-columns: minmax(0, 1fr); }
   .photo .scene { height: 76vw; }
   .vers article { grid-template-columns: minmax(0, 1fr); }

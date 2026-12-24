@@ -52,7 +52,7 @@ Removing an app takes its site down. Its files stay in GitHub Releases until you
 
 Every app opens on the same desert, tinted in the app's color: day in the light theme, night in the dark one. The first screenshot you add floats in it, or the icon if there is none.
 
-ClipoMac has its own page parts in `src/components/clipomac/`, with made-up clips. Its features are shown there as pictures, so the Features box in `/admin` doesn't change that page.
+ClipoMac has its own page parts in `src/components/clipomac/`, with made-up clips. Its features are shown there as pictures, so the Features and Install steps boxes in `/admin` don't change that page. The install film and step pictures are in `public/install/`, and their words are in `Install.tsx`.
 
 The pictures in `public/scene/` were made for this site in Blender.
 

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { AppIcon } from "@/components/AppIcon";
 import { ArrowDownToLine } from "lucide-react";
 import { ClipoHero } from "@/components/clipomac/Hero";
+import { ClipoInstall } from "@/components/clipomac/Install";
 import { ClipoStory } from "@/components/clipomac/Story";
 import { Download } from "@/components/Download";
 import { Scene } from "@/components/Scene";
@@ -55,7 +56,7 @@ export default async function AppSite({ params }: Props) {
       <AppIcon app={app} />
       <h1 style={{ "--len": Math.max(5, app.name.length) } as CSSProperties}>{app.name}</h1>
       {latest
-        ? <Download files={latest.files} facts={facts} hasSteps={app.steps.length > 0} />
+        ? <Download files={latest.files} facts={facts} hasSteps={special || app.steps.length > 0} />
         : <div className="get">{app.releasesRepo
             ? <a className="btn big" href={`https://github.com/${app.releasesRepo}/releases`}>See downloads on GitHub</a>
             : <p className="facts">The first version is on its way.</p>}</div>}
@@ -93,7 +94,7 @@ export default async function AppSite({ params }: Props) {
               })}</ul>
             </section>
           )}
-          {app.steps.length > 0 && (
+          {special ? <ClipoInstall /> : app.steps.length > 0 && (
             <section className="sec" id="install"><h2>How to install</h2><Steps steps={app.steps} name={app.name} slug={app.slug} /></section>
           )}
           {versions.length > 0 && (
