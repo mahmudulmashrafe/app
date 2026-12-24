@@ -97,7 +97,7 @@ export default async function AppSite({ params }: Props) {
           {special ? <ClipoInstall /> : app.steps.length > 0 && (
             <section className="sec" id="install"><h2>How to install</h2><Steps steps={app.steps} name={app.name} slug={app.slug} /></section>
           )}
-          {versions.length > 0 && (
+          {versions.length > (special ? 1 : 0) && (
             <section className="sec vers"><h2>Versions</h2>
               {versions.map((v) => (
                 <article key={v.version}>
@@ -106,7 +106,7 @@ export default async function AppSite({ params }: Props) {
                   <ul>{v.files.map((f) => <li key={f.url}><a href={f.url}>{f.name}</a> <small>{size(f.size)}</small></li>)}</ul>
                 </article>
               ))}
-              {hashes.length > 0 && (
+              {!special && hashes.length > 0 && (
                 <details><summary>Check your download (SHA-256)</summary>
                   {hashes.map((f) => <p key={f.url}>{f.name}<br /><code>{f.sha256}</code></p>)}
                 </details>
@@ -114,8 +114,8 @@ export default async function AppSite({ params }: Props) {
             </section>
           )}
         </div>
-        {latest && (
-          <Scene ground={special ? "clip" : "bare"} tint={special ? undefined : app.color} className="closing night">
+        {latest && !special && (
+          <Scene tint={app.color} className="closing night">
             <div className="wrap"><h2>Get {app.name}</h2><a className="btn big" href={latest.files[0].url}><ArrowDownToLine size={19} strokeWidth={2.2} aria-hidden />{platform(latest.files[0]) ? `Download for ${platform(latest.files[0])}` : "Download"}</a></div>
           </Scene>
         )}

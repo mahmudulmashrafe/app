@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Pin } from "lucide-react";
-import { Badge, kindOf, sealed, type Clip, type Kind } from "./clips";
+import { Badge, sealed, type Clip } from "./clips";
 
 const Pic = ({ name, show = true, alt = "" }: { name: string; show?: boolean; alt?: string }) =>
   <img className="pic" data-show={show} src={`/scene/${name}.webp`} alt={alt} loading="lazy" decoding="async" width={1200} height={900} />;
@@ -90,31 +90,11 @@ function Secret() {
         <span className="glass"><Row clip={{ kind: "text", text: "Notes for Sunday" }} />{run > 0 && <span className="bounce" key={run}><Row clip={{ kind: "text", text: "•••••••••••" }} /></span>}<small role="status">{run ? "Password copied. Not saved." : "1 clip saved"}</small></span>
         <span className="cue">Copy a password</span>
       </button>
-      <figcaption><h3>Passwords never get in</h3><p>Items your password manager marks as concealed are skipped. You can also pause ClipoMac at any time.</p></figcaption>
+      <figcaption><h3>Passwords never get in</h3><p>Items your password manager marks as concealed are skipped.</p></figcaption>
     </figure>
   );
 }
 
-const KINDS: { kind: Kind; img: string; label: string; try: string }[] = [
-  { kind: "text", img: "text", label: "Text", try: "See you at the station" }, { kind: "link", img: "link", label: "Link", try: "https://github.com" },
-  { kind: "email", img: "mail", label: "Email", try: "hello@example.com" }, { kind: "number", img: "number", label: "Number", try: "1,250.75" },
-  { kind: "code", img: "code", label: "Code", try: "const x = () => { return 1 }" }, { kind: "color", img: "color", label: "Color", try: "#7C3AED" },
-];
-function Guess() {
-  const [value, setValue] = useState("");
-  const kind = value.trim() ? kindOf(value.trim()) : null;
-  return (
-    <section className="guess">
-      <h2>It knows what you copied</h2>
-      <input value={value} onChange={(e) => setValue(e.target.value)} placeholder="Type or paste anything" aria-label="Type or paste anything" spellCheck={false} autoComplete="off" />
-      <div className="kinds" data-any={Boolean(kind)}>{KINDS.map((k) => (
-        <button type="button" key={k.kind} data-on={k.kind === kind} onClick={() => setValue(k.try)}><img src={`/scene/tile-${k.img}.webp`} alt="" loading="lazy" width={460} height={460} /><span>{k.label}</span></button>
-      ))}</div>
-      <p className="sr" role="status">{kind && `That is ${KINDS.find((k) => k.kind === kind)!.label.toLowerCase()}`}</p>
-    </section>
-  );
-}
-
 export function ClipoStory() {
-  return <div className="wrap"><Guess /><div className="bento"><Vault /><Keys /><Pinned /><Secret /></div></div>;
+  return <div className="wrap"><div className="bento"><Vault /><Keys /><Pinned /><Secret /></div></div>;
 }

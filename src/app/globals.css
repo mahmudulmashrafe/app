@@ -145,19 +145,6 @@ button.tile:hover img { scale: 1.12; }
 .guide .num { width: 2rem; height: 2rem; flex: none; }
 .guide p { color: var(--mute); margin-top: .5rem; max-width: 42ch; }
 
-/* It knows what you copied */
-.guess { padding-top: clamp(4.5rem, 10vw, 8.5rem); text-align: center; }
-.guess h2 { font-size: clamp(2.1rem, 5vw, 4rem); font-weight: 700; letter-spacing: -.05em; }
-.guess input { margin-top: 1.75rem; width: min(100%, 36rem); font: 600 clamp(1.1rem, 2vw, 1.4rem) var(--body); text-align: center; padding: 1.05rem 1.25rem; border: 2px solid var(--line); border-radius: 1rem; background: var(--field); }
-.guess input:focus { outline: 0; border-color: var(--fg); }
-.kinds { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(.25rem, 1.5vw, 1.5rem); margin-top: clamp(1.5rem, 4vw, 3rem); }
-.kinds button { border: 0; background: none; cursor: pointer; padding: .5rem 0; font-weight: 700; display: grid; justify-items: center; gap: .3rem; transition: opacity .3s, transform .45s cubic-bezier(.2,1.6,.4,1), filter .3s; }
-.kinds img { width: min(100%, 10rem); height: auto; }
-.kinds button:hover { transform: translateY(-8px) rotate(-3deg); }
-.kinds[data-any="true"] button { opacity: .28; filter: grayscale(.8); transform: scale(.86); }
-.kinds[data-any="true"] button[data-on="true"] { opacity: 1; filter: none; transform: scale(1.22) translateY(-6px); }
-.sr { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
-
 /* Pictures you can press */
 .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(2.5rem, 5vw, 4rem) clamp(1rem, 2vw, 1.75rem); padding-top: clamp(4rem, 9vw, 7.5rem); }
 .bento figure { grid-column: span 5; }
@@ -326,7 +313,6 @@ progress { width: 100%; height: .7rem; accent-color: var(--fg); }
   .clipo .tile:nth-child(6) { left: 43% !important; top: 63% !important; }
   .bento figure, .bento .wide { grid-column: 1 / -1; }
   .frame { height: clamp(20rem, 84vw, 32rem); }
-  .kinds { grid-template-columns: repeat(3, 1fr); }
   .show .shot { max-width: 88vw; }
 }
 @media (max-width: 46rem) {
