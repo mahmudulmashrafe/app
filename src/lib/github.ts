@@ -124,7 +124,8 @@ export async function getVersions(app: App): Promise<Version[]> {
     return list.filter((r) => !r.draft && !r.prerelease).map((r) => ({
       version: r.tag_name.replace(/^v(?=\d)/i, ""),
       date: r.published_at,
-      notes: r.body || "",
+      // Leave out the changelog link that GitHub adds by itself.
+      notes: (r.body || "").replace(/^\s*\*\*Full Changelog\*\*:.*$/gim, "").trim(),
       files: r.assets.filter((a) => !/\.(sha\d+|sig|asc|blockmap|ya?ml|json|txt)$/i.test(a.name)).map(toFile),
     })).filter((v) => v.files.length);
   } catch {
