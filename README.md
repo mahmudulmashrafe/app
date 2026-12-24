@@ -1,0 +1,62 @@
+# App sites
+
+Upload an app once and it gets its own website and link.
+
+| Address | What it is |
+| --- | --- |
+| `app.mahmudulmashrafe.com` | All your apps, each with its link |
+| `clipomac.app.mahmudulmashrafe.com` | ClipoMac's own site |
+| `clipomac.app.mahmudulmashrafe.com/download` | Always downloads the newest file |
+| `app.mahmudulmashrafe.com/admin` | Where you add, update and remove apps |
+
+Files are stored in GitHub Releases. The app list and images are stored in the same GitHub repo, so there is no database.
+
+Keep `app-files` separate from this repo. Otherwise every app you add would redeploy the whole site.
+
+## Set it up (once, about 10 minutes)
+
+**1. Make a repo for the files.** On GitHub, create a **public** repo called `app-files` and tick "Add a README".
+
+**2. Make a GitHub token.** GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token.
+Repository access: only `app-files`. Permissions: **Contents: Read and write**. Copy the token.
+Note the expiry date. When it expires, make a new one and replace `GITHUB_TOKEN` in Vercel.
+
+**3. Deploy.** In Vercel, choose Add New → Project and import this repo, `app`. Before you deploy, add these environment variables:
+
+| Name | Value |
+| --- | --- |
+| `ADMIN_PASSWORD` | A password you choose, 12 characters or more |
+| `GITHUB_REPO` | `mahmudulmashrafe/app-files` |
+| `GITHUB_TOKEN` | The token from step 2 |
+| `ROOT_DOMAIN` | `app.mahmudulmashrafe.com` |
+
+**4. Add the addresses.** In the Vercel project, open Settings → Domains and add both:
+
+- `app.mahmudulmashrafe.com`
+- `*.app.mahmudulmashrafe.com`
+
+The second one covers every app you add later. It works without extra DNS records because the domain already uses Vercel's nameservers. Use the same Vercel account that holds the domain.
+
+## Add an app
+
+Open `/admin`, sign in and choose **Add an app**. There are two ways to supply the download:
+
+- **Upload files here**: up to 400 MB each. Good for any app.
+- **From a GitHub repo**: the site follows that repo's Releases. ClipoMac is set up this way, so a new release there appears on its site within about 5 minutes.
+
+A Mac `.app` is really a folder, so upload a `.dmg` or `.zip` of it.
+
+Removing an app takes its site down. Its files stay in GitHub Releases until you delete them there.
+
+## The artwork
+
+Each app's site opens with artwork in the app's color. It shows the first screenshot you add, or the icon if there is none. ClipoMac has a working demo there instead (`src/components/ClipoDemo.tsx`), with made-up clips.
+
+## Try it on your computer
+
+```bash
+npm install
+npm run demo
+```
+
+This uses a pretend GitHub, so nothing real changes. Open http://localhost:3000/admin and sign in with `demo-password-123`. App sites open at addresses like http://clipomac.localhost:3000 (use Chrome or Firefox).
