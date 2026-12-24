@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 import { ArrowDownToLine } from "lucide-react";
+import { CopyLink } from "@/components/CopyLink";
 import { Stage } from "@/components/Stage";
 import { ThemeButton } from "@/components/ThemeButton";
 import { getCatalog, getVersions } from "@/lib/github";
@@ -33,9 +34,10 @@ export default async function Home() {
                     <h2><a href={url}>{app.name}</a></h2>
                     <p>{app.tagline}</p>
                     <a className="host" href={url}>{displayHost(app)}</a>
-                    {files.length > 0 && <div className="go">
-                      <a className="btn" href={files.length === 1 ? files[0].url : url}><ArrowDownToLine size={18} strokeWidth={2.2} aria-hidden />{files.length === 1 && p ? `Download for ${p}` : "Download"}</a>
-                    </div>}
+                    <div className="go">
+                      {files.length > 0 && <a className="btn" href={files.length === 1 ? files[0].url : url}><ArrowDownToLine size={18} strokeWidth={2.2} aria-hidden />{files.length === 1 && p ? `Download for ${p}` : "Download"}</a>}
+                      <CopyLink url={url} />
+                    </div>
                   </div>
                 </li>
               );

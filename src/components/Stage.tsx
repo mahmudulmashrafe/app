@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { App } from "@/lib/types";
 import { AppIcon } from "./AppIcon";
+import { StageFrame } from "./StageFrame";
 
 /** Wallpaper drawn from the app's color, so every app looks different without extra work. */
 export function Dunes() {
@@ -17,10 +18,10 @@ export function Dunes() {
 
 export function Stage({ app, children }: { app: App; children?: ReactNode }) {
   const style = { "--app": app.color } as CSSProperties;
-  if (children) return <div className="stage" style={style}><Dunes />{children}</div>;
+  if (children) return <StageFrame className="stage" style={style}><Dunes />{children}</StageFrame>;
   return (
-    <div className="stage art" style={style}><Dunes />
+    <StageFrame className="stage art" style={style}><Dunes />
       {app.screenshots[0] ? <img className="shot" src={app.screenshots[0]} alt={`${app.name} on screen`} /> : <AppIcon app={app} />}
-    </div>
+    </StageFrame>
   );
 }

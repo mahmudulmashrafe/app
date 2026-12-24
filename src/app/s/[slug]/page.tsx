@@ -6,15 +6,14 @@ import { AppIcon } from "@/components/AppIcon";
 import { ClipoDemo } from "@/components/ClipoDemo";
 import { Download } from "@/components/Download";
 import { Stage } from "@/components/Stage";
+import { Steps } from "@/components/Steps";
 import { ThemeButton } from "@/components/ThemeButton";
 import { getCatalog, getVersions } from "@/lib/github";
 import { ROOT } from "@/lib/hosts";
 import { date, size } from "@/lib/format";
 
 // Apps with a working demo at the top of their page. Other apps show their first screenshot, or their icon.
-const DEMOS: Record<string, { View: ComponentType; hint: string }> = {
-  clipomac: { View: ClipoDemo, hint: "Try it here: click a clip to paste it." },
-};
+const DEMOS: Record<string, ComponentType> = { clipomac: ClipoDemo };
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -65,7 +64,7 @@ export default async function AppSite({ params }: Props) {
                   ? <a className="btn big" href={`https://github.com/${app.releasesRepo}/releases`}>See downloads on GitHub</a>
                   : <p className="facts">The first version is on its way.</p>}</div>}
           </div>
-          {Demo ? <div><Stage app={app}><Demo.View /></Stage><p className="tryit">{Demo.hint}</p></div> : <Stage app={app} />}
+          {Demo ? <div><Stage app={app}><Demo /></Stage><div id="below-stage" /></div> : <Stage app={app} />}
         </div>
 
         {app.description && <p className="lead">{app.description}</p>}
@@ -85,7 +84,7 @@ export default async function AppSite({ params }: Props) {
           </section>
         )}
         {app.steps.length > 0 && (
-          <section className="sec" id="install"><h2>How to install</h2><ol className="steps">{app.steps.map((s) => <li key={s}>{s}</li>)}</ol></section>
+          <section className="sec" id="install"><h2>How to install</h2><Steps steps={app.steps} name={app.name} slug={app.slug} /></section>
         )}
         {versions.length > 0 && (
           <section className="sec vers"><h2>Versions</h2>
