@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
-import type { ComponentType, CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import { cache } from "react";
 import { notFound } from "next/navigation";
 import { AppIcon } from "@/components/AppIcon";
-import { ClipoDemo } from "@/components/ClipoDemo";
+import { ArrowDownToLine } from "lucide-react";
+import { ClipoHero } from "@/components/clipomac/Hero";
+import { ClipoStory } from "@/components/clipomac/Story";
 import { Download } from "@/components/Download";
-import { Stage } from "@/components/Stage";
+import { Scene } from "@/components/Scene";
 import { Steps } from "@/components/Steps";
+import { TopBar } from "@/components/TopBar";
 import { ThemeButton } from "@/components/ThemeButton";
 import { getCatalog, getVersions } from "@/lib/github";
 import { ROOT } from "@/lib/hosts";
-import { date, size } from "@/lib/format";
-
-// Apps with a working demo at the top of their page. Other apps show their first screenshot, or their icon.
-const DEMOS: Record<string, ComponentType> = { clipomac: ClipoDemo };
+import { date, platform, size } from "@/lib/format";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -45,62 +45,74 @@ export default async function AppSite({ params }: Props) {
   const facts = latest
     ? [`Version ${latest.version}`, latest.files.length === 1 && size(latest.files[0].size), app.requirements].filter(Boolean).join(", ")
     : "";
-  const Demo = DEMOS[app.slug];
-  const gallery = Demo ? app.screenshots : app.screenshots.slice(1);
+  const special = app.slug === "clipomac";
+  const shot = app.screenshots[0];
+  const gallery = special ? app.screenshots : app.screenshots.slice(1);
+  const say = (
+    <>
+      <h1 style={{ "--len": Math.max(5, app.name.length) } as CSSProperties}>{app.name}</h1>
+      <p className="tag">{app.tagline}</p>
+      {latest
+        ? <Download files={latest.files} facts={facts} hasSteps={app.steps.length > 0} />
+        : <div className="get">{app.releasesRepo
+            ? <a className="btn big" href={`https://github.com/${app.releasesRepo}/releases`}>See downloads on GitHub</a>
+            : <p className="facts">The first version is on its way.</p>}</div>}
+    </>
+  );
   return (
     <>
-      <header className="top"><div className="wrap">
+      <TopBar>
         <a className="brand" href="#top"><AppIcon app={app} />{app.name}</a>
         <nav className="nav"><a href={`https://${ROOT}`}>All apps</a><ThemeButton /></nav>
-      </div></header>
-      <main className="wrap" id="top">
-        <div className="hero" style={{ "--len": Math.max(5, app.name.length) } as CSSProperties}>
-          <div>
-            <h1>{app.name}</h1>
-            <p className="tag">{app.tagline}</p>
-            {latest
-              ? <Download files={latest.files} facts={facts} hasSteps={app.steps.length > 0} />
-              : <div className="get">{app.releasesRepo
-                  ? <a className="btn big" href={`https://github.com/${app.releasesRepo}/releases`}>See downloads on GitHub</a>
-                  : <p className="facts">The first version is on its way.</p>}</div>}
-          </div>
-          {Demo ? <div><Stage app={app}><Demo /></Stage><div id="below-stage" /></div> : <Stage app={app} />}
+      </TopBar>
+      <main id="top">
+        {special ? <><ClipoHero>{say}</ClipoHero><ClipoStory /></> : (
+          <Scene tint={app.color} className="hero generic">
+            <div className="wrap over"><div className="say">{say}</div>
+              <div className="show">{shot ? <img className="shot" src={shot} alt={`${app.name} on screen`} /> : <AppIcon app={app} />}</div></div>
+          </Scene>
+        )}
+        <div className="wrap">
+          {app.description && <p className="lead">{app.description}</p>}
+          {gallery.length > 0 && (
+            <section className="sec"><h2>On screen</h2>
+              <div className="shots" tabIndex={0} role="region" aria-label="Screenshots">
+                {gallery.map((s, i) => <img key={s} src={s} alt={`${app.name} screenshot ${i + 1}`} loading="lazy" />)}
+              </div>
+            </section>
+          )}
+          {!special && app.features.length > 0 && (
+            <section className="sec"><h2>What you get</h2>
+              <ul className="feats">{app.features.map((f) => {
+                const at = f.indexOf(": ");
+                return <li key={f}>{at > 0 ? <><strong>{f.slice(0, at)}</strong><span>{f.slice(at + 2)}</span></> : <strong>{f}</strong>}</li>;
+              })}</ul>
+            </section>
+          )}
+          {app.steps.length > 0 && (
+            <section className="sec" id="install"><h2>How to install</h2><Steps steps={app.steps} name={app.name} slug={app.slug} /></section>
+          )}
+          {versions.length > 0 && (
+            <section className="sec vers"><h2>Versions</h2>
+              {versions.map((v) => (
+                <article key={v.version}>
+                  <h3>{v.version}<time dateTime={v.date}>{date(v.date)}</time></h3>
+                  <p className="notes">{v.notes}</p>
+                  <ul>{v.files.map((f) => <li key={f.url}><a href={f.url}>{f.name}</a> <small>{size(f.size)}</small></li>)}</ul>
+                </article>
+              ))}
+              {hashes.length > 0 && (
+                <details><summary>Check your download (SHA-256)</summary>
+                  {hashes.map((f) => <p key={f.url}>{f.name}<br /><code>{f.sha256}</code></p>)}
+                </details>
+              )}
+            </section>
+          )}
         </div>
-
-        {app.description && <p className="lead">{app.description}</p>}
-        {gallery.length > 0 && (
-          <section className="sec"><h2>On screen</h2>
-            <div className="shots" tabIndex={0} role="region" aria-label="Screenshots">
-              {gallery.map((s, i) => <img key={s} src={s} alt={`${app.name} screenshot ${i + 1}`} />)}
-            </div>
-          </section>
-        )}
-        {app.features.length > 0 && (
-          <section className="sec"><h2>What you get</h2>
-            <ul className="feats">{app.features.map((f) => {
-              const at = f.indexOf(": ");
-              return <li key={f}>{at > 0 ? <><strong>{f.slice(0, at)}</strong><span>{f.slice(at + 2)}</span></> : <strong>{f}</strong>}</li>;
-            })}</ul>
-          </section>
-        )}
-        {app.steps.length > 0 && (
-          <section className="sec" id="install"><h2>How to install</h2><Steps steps={app.steps} name={app.name} slug={app.slug} /></section>
-        )}
-        {versions.length > 0 && (
-          <section className="sec vers"><h2>Versions</h2>
-            {versions.map((v) => (
-              <article key={v.version}>
-                <h3>{v.version}<time dateTime={v.date}>{date(v.date)}</time></h3>
-                <p className="notes">{v.notes}</p>
-                <ul>{v.files.map((f) => <li key={f.url}><a href={f.url}>{f.name}</a> <small>{size(f.size)}</small></li>)}</ul>
-              </article>
-            ))}
-            {hashes.length > 0 && (
-              <details><summary>Check your download (SHA-256)</summary>
-                {hashes.map((f) => <p key={f.url}>{f.name}<br /><code>{f.sha256}</code></p>)}
-              </details>
-            )}
-          </section>
+        {latest && (
+          <Scene ground={special ? "clip" : "bare"} tint={special ? undefined : app.color} className="closing night">
+            <div className="wrap"><h2>Get {app.name}</h2><a className="btn big" href={latest.files[0].url}><ArrowDownToLine size={19} strokeWidth={2.2} aria-hidden />{platform(latest.files[0]) ? `Download for ${platform(latest.files[0])}` : "Download"}</a></div>
+          </Scene>
         )}
       </main>
       <footer className="foot"><div className="wrap"><a href="https://mahmudulmashrafe.com">Made by Mahmudul Mashrafe</a>{app.sourceUrl && <a href={app.sourceUrl}>Source code</a>}</div></footer>

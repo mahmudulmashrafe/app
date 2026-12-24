@@ -1,11 +1,17 @@
+import type { CSSProperties } from "react";
 import { headers } from "next/headers";
 import { ArrowDownToLine } from "lucide-react";
 import { CopyLink } from "@/components/CopyLink";
-import { Stage } from "@/components/Stage";
+import { AppIcon } from "@/components/AppIcon";
+import { Scene } from "@/components/Scene";
+import { TopBar } from "@/components/TopBar";
 import { ThemeButton } from "@/components/ThemeButton";
 import { getCatalog, getVersions } from "@/lib/github";
 import { displayHost, siteUrl } from "@/lib/hosts";
 import { platform } from "@/lib/format";
+
+// ClipoMac's floating clips: picture, x%, y%, size, depth.
+const TILES = [["text", 31, 30, 8, 34], ["link", 66, 20, 6.5, 24], ["image", 72, 48, 9.5, 46], ["code", 22, 52, 7, 40], ["number", 52, 13, 4.5, 16]] as const;
 
 export default async function Home() {
   const host = (await headers()).get("host");
@@ -13,37 +19,37 @@ export default async function Home() {
   const apps = await Promise.all(visible.map(async (app) => ({ app, files: (await getVersions(app))[0]?.files ?? [] })));
   return (
     <>
-      <header className="top"><div className="wrap">
+      <TopBar>
         <a className="brand" href="https://mahmudulmashrafe.com">Mahmudul Mashrafe</a>
         <nav className="nav"><a href="https://github.com/mahmudulmashrafe">GitHub</a><ThemeButton /></nav>
-      </div></header>
-      <main className="wrap">
-        <div className="intro">
-          <h1>Apps I make</h1>
-          <p>Each one has its own site. Open it to see what the app does, or download it right here.</p>
-        </div>
+      </TopBar>
+      <main>
         {apps.length ? (
-          <ul className="apps">
-            {apps.map(({ app, files }) => {
+          <ul className="worlds">
+            {apps.map(({ app, files }, i) => {
               const url = siteUrl(app.slug, host);
               const p = files[0] && platform(files[0]);
+              const special = app.slug === "clipomac";
               return (
                 <li key={app.slug}>
-                  <a href={url} aria-hidden="true" tabIndex={-1}><Stage app={app} /></a>
-                  <div className="info">
-                    <h2><a href={url}>{app.name}</a></h2>
-                    <p>{app.tagline}</p>
-                    <a className="host" href={url}>{displayHost(app)}</a>
-                    <div className="go">
-                      {files.length > 0 && <a className="btn" href={files.length === 1 ? files[0].url : url}><ArrowDownToLine size={18} strokeWidth={2.2} aria-hidden />{files.length === 1 && p ? `Download for ${p}` : "Download"}</a>}
-                      <CopyLink url={url} />
+                  <Scene ground={special ? "clip" : "bare"} tint={special ? undefined : app.color} className="world">
+                    <a className="hit" href={url} aria-hidden="true" tabIndex={-1} />
+                    {i === 0 && <h1 className="wrap">Apps I make</h1>}
+                    {special ? TILES.map(([name, x, y, size, d]) => <img key={name} className="tile" src={`/scene/tile-${name}.webp`} alt="" style={{ left: `${x}%`, top: `${y}%`, "--s": size, "--d": d, "--i": d } as CSSProperties} />)
+                      : <div className="show">{app.screenshots[0] ? <img className="shot" src={app.screenshots[0]} alt="" /> : <AppIcon app={app} />}</div>}
+                    <div className="wrap info">
+                      <div><h2><a href={url}>{app.name}</a></h2><p>{app.tagline}</p><a className="host" href={url}>{displayHost(app)}</a></div>
+                      <div className="go">
+                        {files.length > 0 && <a className="btn big" href={files.length === 1 ? files[0].url : url}><ArrowDownToLine size={19} strokeWidth={2.2} aria-hidden />{files.length === 1 && p ? `Download for ${p}` : "Download"}</a>}
+                        <CopyLink url={url} />
+                      </div>
                     </div>
-                  </div>
+                  </Scene>
                 </li>
               );
             })}
           </ul>
-        ) : <p className="blank">No apps here yet. Check back soon.</p>}
+        ) : <div className="lone"><h1>Apps I make</h1><p>No apps here yet. Check back soon.</p></div>}
       </main>
       <footer className="foot"><div className="wrap"><span>Made by Mahmudul Mashrafe in Dhaka</span></div></footer>
     </>

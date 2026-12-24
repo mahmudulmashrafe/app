@@ -48,9 +48,13 @@ A Mac `.app` is really a folder, so upload a `.dmg` or `.zip` of it.
 
 Removing an app takes its site down. Its files stay in GitHub Releases until you delete them there.
 
-## The artwork
+## The pictures
 
-Each app's site opens with artwork in the app's color. It shows the first screenshot you add, or the icon if there is none. ClipoMac has a working demo there instead (`src/components/ClipoDemo.tsx`), with made-up clips.
+Every app opens on the same desert, tinted in the app's color: day in the light theme, night in the dark one. The first screenshot you add floats in it, or the icon if there is none.
+
+ClipoMac has its own page parts in `src/components/clipomac/`, with made-up clips. Its features are shown there as pictures, so the Features box in `/admin` doesn't change that page.
+
+The pictures in `public/scene/` were made for this site in Blender.
 
 ## Try it on your computer
 

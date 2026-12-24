@@ -32,5 +32,5 @@ export default async function Page() {
     const links = { sample: displayHost({ slug: "SLUG", name: "" }), base: siteUrl("SLUG", host) };
     body = <Admin initial={apps} links={links} problem={await repoStatus()} />;
   }
-  return <><header className="top"><div className="wrap"><span className="brand">Manage apps</span><nav className="nav"><a href="/">All apps</a><ThemeButton /></nav></div></header><main>{body}</main></>;
+  return <><header className="top" data-solid="true"><div className="wrap"><span className="brand">Manage apps</span><nav className="nav"><a href="/">All apps</a><ThemeButton /></nav></div></header><main>{body}</main></>;
 }
