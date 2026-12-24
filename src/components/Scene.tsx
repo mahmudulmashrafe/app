@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
-function Layer({ name, depth }: { name: string; depth: number }) {
+function Layer({ name, depth, sizes = "(max-aspect-ratio: 16/9) 178vh, 100vw" }: { name: string; depth: number; sizes?: string }) {
   return (["day", "night"] as const).map((t) => (
     <img key={t} className={`layer only-${t}`} style={{ "--d": depth } as CSSProperties} alt="" loading="lazy" decoding="async"
-      src={`/scene/${name}-${t}.webp`} srcSet={`/scene/${name}-${t}-s.webp 1000w, /scene/${name}-${t}.webp 1500w`} sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" />
+      src={`/scene/${name}-${t}.webp`} srcSet={`/scene/${name}-${t}-s.webp 1000w, /scene/${name}-${t}.webp 1500w`} sizes={sizes} />
   ));
 }
 
@@ -12,7 +12,7 @@ function Layer({ name, depth }: { name: string; depth: number }) {
  * The desert behind every app. It is a sky layer and a ground layer that move apart as the pointer moves,
  * by day in the light theme and by night in the dark one. `tint` washes it in an app's own color.
  */
-export function Scene({ ground = "bare", tint, className = "", children }: { ground?: "clip" | "bare"; tint?: string; className?: string; children?: ReactNode }) {
+export function Scene({ ground = "bare", tint, className = "", sizes, children }: { ground?: "clip" | "icon" | "bare"; tint?: string; className?: string; sizes?: string; children?: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current!;
@@ -41,8 +41,8 @@ export function Scene({ ground = "bare", tint, className = "", children }: { gro
   return (
     <div ref={ref} className={`scene ${className}`}>
       <div className="land" aria-hidden="true">
-        <Layer name="far" depth={5} />
-        <Layer name={ground} depth={16} />
+        <Layer name="far" depth={5} sizes={sizes} />
+        <Layer name={ground} depth={16} sizes={sizes} />
         {tint && <div className="tint" style={{ background: tint }} />}
       </div>
       {children}
