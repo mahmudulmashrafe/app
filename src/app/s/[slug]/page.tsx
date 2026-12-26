@@ -100,7 +100,8 @@ export default async function AppSite({ params }: Props) {
           {special ? <ClipoInstall /> : app.steps.length > 0 && (
             <section className="sec" id="install"><h2>How to install</h2><Steps steps={app.steps} name={app.name} slug={app.slug} /></section>
           )}
-          {!special && versions.length > 0 && (
+          {/* Release notes on GitHub are Markdown, so apps that follow a repo link there instead. */}
+          {!app.releasesRepo && versions.length > 0 && (
             <section className="sec vers"><h2>Versions</h2>
               {versions.map((v) => (
                 <article key={v.version}>
@@ -123,7 +124,7 @@ export default async function AppSite({ params }: Props) {
           </Scene>
         )}
       </main>
-      <footer className="foot"><div className="wrap"><a className="by" href={`https://${ROOT}`}><Mark className="mark" />Made by App4Arc</a>{special && app.releasesRepo && <a href={`https://github.com/${app.releasesRepo}/releases`}>All versions</a>}{app.sourceUrl && <a href={app.sourceUrl}>Source code</a>}</div></footer>
+      <footer className="foot"><div className="wrap"><a className="by" href={`https://${ROOT}`}><Mark className="mark" />Made by App4Arc</a>{app.releasesRepo && <a href={`https://github.com/${app.releasesRepo}/releases`}>All versions</a>}{app.sourceUrl && <a href={app.sourceUrl}>Source code</a>}</div></footer>
     </>
   );
 }
