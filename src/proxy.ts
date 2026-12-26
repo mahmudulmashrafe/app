@@ -11,8 +11,8 @@ export function proxy(req: NextRequest) {
   const url = req.nextUrl.clone();
   if (url.pathname === "/") url.pathname = `/s/${slug}`;
   else if (url.pathname === "/download") url.pathname = `/s/${slug}/download`;
-  else url.pathname = "/not-found"; // no admin or API on app sites
+  else url.pathname = "/not-found"; // no admin, API or company pages on app sites
   return NextResponse.rewrite(url);
 }
 
-export const config = { matcher: ["/", "/download", "/admin/:path*", "/api/:path*", "/s/:path*"] };
+export const config = { matcher: ["/", "/download", "/admin/:path*", "/api/:path*", "/s/:path*", "/apps", "/about", "/contact", "/privacy", "/sitemap.xml"] };

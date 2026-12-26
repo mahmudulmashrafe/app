@@ -11,8 +11,9 @@ function Layer({ name, depth, sizes = "(max-aspect-ratio: 16/9) 178vh, 100vw" }:
 /**
  * The desert behind every app. It is a sky layer and a ground layer that move apart as the pointer moves,
  * by day in the light theme and by night in the dark one. `tint` washes it in an app's own color.
+ * `land` puts other pictures in place of the two layers.
  */
-export function Scene({ ground = "bare", tint, className = "", sizes, children }: { ground?: "clip" | "icon" | "bare"; tint?: string; className?: string; sizes?: string; children?: ReactNode }) {
+export function Scene({ ground = "bare", tint, className = "", sizes, land, children }: { ground?: "clip" | "icon" | "bare"; tint?: string; className?: string; sizes?: string; land?: ReactNode; children?: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current!;
@@ -41,8 +42,7 @@ export function Scene({ ground = "bare", tint, className = "", sizes, children }
   return (
     <div ref={ref} className={`scene ${className}`}>
       <div className="land" aria-hidden="true">
-        <Layer name="far" depth={5} sizes={sizes} />
-        <Layer name={ground} depth={16} sizes={sizes} />
+        {land ?? <><Layer name="far" depth={5} sizes={sizes} /><Layer name={ground} depth={16} sizes={sizes} /></>}
         {tint && <div className="tint" style={{ background: tint }} />}
       </div>
       {children}

@@ -4,7 +4,7 @@ Upload an app once and it gets its own website and link.
 
 | Address | What it is |
 | --- | --- |
-| `app4arc.mahmudulmashrafe.com` | All your apps, each with its link |
+| `app4arc.mahmudulmashrafe.com` | App4Arc's company site: Home, Apps, About, Contact and Privacy |
 | `clipomac.app4arc.mahmudulmashrafe.com` | ClipoMac's own site |
 | `clipomac.app4arc.mahmudulmashrafe.com/download` | Always downloads the newest file |
 | `app4arc.mahmudulmashrafe.com/admin` | Where you add, update and remove apps |
@@ -49,6 +49,10 @@ Open `/admin`, sign in and choose **Add an app**. There are two ways to supply t
 A Mac `.app` is really a folder, so upload a `.dmg` or `.zip` of it.
 
 Removing an app takes its site down. Its files stay in GitHub Releases until you delete them there.
+
+## The company pages
+
+The company's name, email and links are in `src/lib/company.ts`. The bar, footer, logo and arches are in `src/components/company/`, and each page's words are in its own folder in `src/app/`. The arches' pictures are in `public/arcs/`, one per arch, so they can rise and move separately. If a new app collects or sends any data, update `src/app/privacy/page.tsx` before you release it.
 
 ## The pictures
 

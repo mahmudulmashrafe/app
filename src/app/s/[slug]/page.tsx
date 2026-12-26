@@ -8,6 +8,7 @@ import { ClipoHero } from "@/components/clipomac/Hero";
 import { ClipoInstall } from "@/components/clipomac/Install";
 import { ClipoStory } from "@/components/clipomac/Story";
 import { Download } from "@/components/Download";
+import { Mark } from "@/components/company/Mark";
 import { Scene } from "@/components/Scene";
 import { Steps } from "@/components/Steps";
 import { TopBar } from "@/components/TopBar";
@@ -68,7 +69,7 @@ export default async function AppSite({ params }: Props) {
     <>
       <TopBar>
         <a className="brand" href="#top"><AppIcon app={app} />{app.name}</a>
-        <nav className="nav"><a href={`https://${ROOT}`}>All apps</a><ThemeButton />{special && latest && <a className="btn small topget" href={latest.files[0].url}>Download</a>}</nav>
+        <nav className="nav"><a href={`https://${ROOT}/apps`}>All apps</a><ThemeButton />{special && latest && <a className="btn small topget" href={latest.files[0].url}>Download</a>}</nav>
       </TopBar>
       <main id="top" className={special ? "compact" : undefined}>
         {special ? <><ClipoHero>{say}</ClipoHero><ClipoStory /></> : (
@@ -120,7 +121,7 @@ export default async function AppSite({ params }: Props) {
           </Scene>
         )}
       </main>
-      <footer className="foot"><div className="wrap"><a href="https://mahmudulmashrafe.com">Made by Mahmudul Mashrafe</a>{special && app.releasesRepo && <a href={`https://github.com/${app.releasesRepo}/releases`}>All versions</a>}{app.sourceUrl && <a href={app.sourceUrl}>Source code</a>}</div></footer>
+      <footer className="foot"><div className="wrap"><a className="by" href={`https://${ROOT}`}><Mark className="mark" />Made by App4Arc</a>{special && app.releasesRepo && <a href={`https://github.com/${app.releasesRepo}/releases`}>All versions</a>}{app.sourceUrl && <a href={app.sourceUrl}>Source code</a>}</div></footer>
     </>
   );
 }

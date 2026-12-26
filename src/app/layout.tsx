@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import "@fontsource-variable/sora";
 import "@fontsource-variable/manrope";
 import "./globals.css";
+import { COMPANY, SUMMARY } from "@/lib/company";
 import { ROOT } from "@/lib/hosts";
 
 export const metadata: Metadata = {
   metadataBase: new URL(`https://${ROOT}`),
-  title: "Apps by Mahmudul Mashrafe",
-  description: "Download the apps Mahmudul Mashrafe makes.",
+  title: `${COMPANY}: useful apps that stay out of your way`,
+  description: SUMMARY,
 };
 
 // Runs before the page paints, so the wrong theme never flashes.
