@@ -9,6 +9,7 @@ const files = new Map(), releases = new Map(), blobs = new Map();
 let id = 100;
 const clipo = { id: 1, tag_name: "v1.0.0", draft: false, prerelease: false, body: "First release.", published_at: "2026-12-24T17:00:00Z",
   assets: [{ id: 2, name: "ClipoMac.dmg", size: 2400000, browser_download_url: "https://github.com/mahmudulmashrafe/ClipoMac/releases/download/v1.0.0/ClipoMac.dmg" }] };
+const tabo = { ...clipo, id: 3, assets: [{ id: 4, name: "TaboMac.dmg", size: 419781, browser_download_url: "https://github.com/mahmudulmashrafe/TaboMac/releases/download/v1.0.0/TaboMac.dmg" }] };
 
 http.createServer(async (req, res) => {
   const chunks = []; for await (const c of req) chunks.push(c);
@@ -21,6 +22,7 @@ http.createServer(async (req, res) => {
     res.writeHead(200, x[1] === "dl" ? { "Content-Disposition": "attachment" } : {}); return res.end(b);
   }
   if (p === "/repos/mahmudulmashrafe/ClipoMac/releases") return out(200, [clipo]);
+  if (p === "/repos/mahmudulmashrafe/TaboMac/releases") return out(200, [tabo]);
   if (!p.startsWith("/repos/demo/files")) return out(404, { message: "Not Found" });
   if (req.headers.authorization !== "Bearer demo") return out(401, { message: "Bad credentials" });
   const q = p.slice("/repos/demo/files".length);

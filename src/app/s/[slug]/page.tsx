@@ -10,6 +10,7 @@ import { ClipoStory } from "@/components/clipomac/Story";
 import { Download } from "@/components/Download";
 import { Mark } from "@/components/company/Mark";
 import { Scene } from "@/components/Scene";
+import { TaboDemo } from "@/components/tabomac/Demo";
 import { Steps } from "@/components/Steps";
 import { TopBar } from "@/components/TopBar";
 import { ThemeButton } from "@/components/ThemeButton";
@@ -48,6 +49,7 @@ export default async function AppSite({ params }: Props) {
     ? [`Version ${latest.version}`, latest.files.length === 1 && size(latest.files[0].size), app.requirements].filter(Boolean).join(", ")
     : "";
   const special = app.slug === "clipomac";
+  const tabo = app.slug === "tabomac";
   const shot = app.screenshots[0];
   const gallery = special ? app.screenshots : app.screenshots.slice(1);
   // A short description sits under the download. A long one gets its own section below.
@@ -73,9 +75,9 @@ export default async function AppSite({ params }: Props) {
       </TopBar>
       <main id="top" className={special ? "compact" : undefined}>
         {special ? <><ClipoHero>{say}</ClipoHero><ClipoStory /></> : (
-          <Scene tint={app.color} className="hero generic">
+          <Scene tint={tabo ? undefined : app.color} className={`hero generic${tabo ? " tabo" : ""}`}>
             <div className="wrap over"><div className="say">{say}</div>
-              {shot && <div className="show"><img className="shot" src={shot} alt={`${app.name} on screen`} /></div>}</div>
+              {tabo ? <TaboDemo /> : shot && <div className="show"><img className="shot" src={shot} alt={`${app.name} on screen`} /></div>}</div>
           </Scene>
         )}
         <div className="wrap">
@@ -116,7 +118,7 @@ export default async function AppSite({ params }: Props) {
           )}
         </div>
         {latest && !special && (
-          <Scene tint={app.color} className="closing night">
+          <Scene ground={tabo ? "tabo" : "bare"} tint={tabo ? undefined : app.color} className="closing night">
             <div className="wrap"><h2>Get {app.name}</h2><a className="btn big" href={latest.files[0].url}><ArrowDownToLine size={19} strokeWidth={2.2} aria-hidden />{platform(latest.files[0]) ? `Download for ${platform(latest.files[0])}` : "Download"}</a></div>
           </Scene>
         )}

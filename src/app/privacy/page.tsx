@@ -19,6 +19,8 @@ export default function Privacy() {
           <p>App downloads come from GitHub, which receives your IP address when you download a file. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a> explains how it uses that.</p>
           <h2>ClipoMac</h2>
           <p>ClipoMac stores your clipboard history on your Mac, encrypted, with the key in your macOS Keychain. It has no code that sends your history to us or to anyone else.</p>
+          <h2>TaboMac</h2>
+          <p>TaboMac has no network code, so nothing it sees leaves your Mac. Its window previews are taken only while the switcher is open and are kept in memory, not saved. It never stores the keys you press. The only thing it saves is your settings.</p>
           <h2>When you email us</h2>
           <p>We use your message and address to reply to you. To have them deleted, write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
         </div>

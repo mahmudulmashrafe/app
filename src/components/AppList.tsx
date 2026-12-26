@@ -1,10 +1,13 @@
 import { headers } from "next/headers";
 import { ArrowDownToLine } from "lucide-react";
 import { AppIcon } from "@/components/AppIcon";
-import { Scene } from "@/components/Scene";
+import { Scene, type Ground } from "@/components/Scene";
 import { getCatalog, getVersions } from "@/lib/github";
 import { displayHost, siteUrl } from "@/lib/hosts";
 import { platform } from "@/lib/format";
+
+/** Apps whose icon has its own 3D picture. */
+const MODELS: Record<string, Ground> = { clipomac: "icon", tabomac: "tabo" };
 
 export async function AppList({ level: Name = "h2" }: { level?: "h2" | "h3" }) {
   const host = (await headers()).get("host");
@@ -16,12 +19,12 @@ export async function AppList({ level: Name = "h2" }: { level?: "h2" | "h3" }) {
       {apps.map(({ app, files }) => {
         const url = siteUrl(app.slug, host);
         const p = files[0] && platform(files[0]);
-        const special = app.slug === "clipomac";
+        const model = MODELS[app.slug];
         return (
           <li key={app.slug}>
             <a className="photo" href={url} aria-hidden="true" tabIndex={-1}>
-              <Scene ground={special ? "icon" : "bare"} tint={special ? undefined : app.color} sizes="(max-width: 46rem) 190vw, 75rem">
-                {!special && <div className="stand"><AppIcon app={app} /></div>}
+              <Scene ground={model ?? "bare"} tint={model ? undefined : app.color} sizes="(max-width: 46rem) 190vw, 75rem">
+                {!model && <div className="stand"><AppIcon app={app} /></div>}
               </Scene>
             </a>
             <div>
