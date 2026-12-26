@@ -1,6 +1,17 @@
-export const ROOT = (process.env.ROOT_DOMAIN || "app.mahmudulmashrafe.com").toLowerCase();
+export const ROOT = (process.env.ROOT_DOMAIN || "app4arc.mahmudulmashrafe.com").toLowerCase();
 
-/** "clipomac.app.mahmudulmashrafe.com" gives "clipomac". Any other host gives null. */
+/** The address used before the move. Links to it are sent on to ROOT. */
+const OLD_ROOT = "app.mahmudulmashrafe.com";
+
+/** "clipomac.<old root>" gives "clipomac.<ROOT>". A host that hasn't moved gives null. */
+export function movedHost(host: string | null): string | null {
+  const name = (host || "").toLowerCase().split(":")[0];
+  if (ROOT === OLD_ROOT) return null;
+  if (name === OLD_ROOT) return ROOT;
+  return name.endsWith("." + OLD_ROOT) ? name.slice(0, -OLD_ROOT.length) + ROOT : null;
+}
+
+/** "clipomac.app4arc.mahmudulmashrafe.com" gives "clipomac". Any other host gives null. */
 export function slugFromHost(host: string | null): string | null {
   const name = (host || "").toLowerCase().split(":")[0];
   for (const root of [ROOT, "localhost"]) {

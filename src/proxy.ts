@@ -1,9 +1,12 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { slugFromHost } from "@/lib/hosts";
+import { movedHost, slugFromHost } from "@/lib/hosts";
 
-// Sends clipomac.app.mahmudulmashrafe.com to that app's own site.
+// Sends clipomac.app4arc.mahmudulmashrafe.com to that app's own site.
 export function proxy(req: NextRequest) {
-  const slug = slugFromHost(req.headers.get("host"));
+  const host = req.headers.get("host");
+  const moved = movedHost(host);
+  if (moved) return NextResponse.redirect(`https://${moved}${req.nextUrl.pathname}${req.nextUrl.search}`, 307);
+  const slug = slugFromHost(host);
   if (!slug) return NextResponse.next();
   const url = req.nextUrl.clone();
   if (url.pathname === "/") url.pathname = `/s/${slug}`;

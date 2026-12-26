@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCatalog, getVersions } from "@/lib/github";
 
-// clipomac.app.mahmudulmashrafe.com/download always gives the newest file.
+// clipomac.app4arc.mahmudulmashrafe.com/download always gives the newest file.
 export async function GET(_: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const app = (await getCatalog()).apps.find((a) => a.slug === slug && !a.hidden);

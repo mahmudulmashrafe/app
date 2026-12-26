@@ -4,10 +4,10 @@ Upload an app once and it gets its own website and link.
 
 | Address | What it is |
 | --- | --- |
-| `app.mahmudulmashrafe.com` | All your apps, each with its link |
-| `clipomac.app.mahmudulmashrafe.com` | ClipoMac's own site |
-| `clipomac.app.mahmudulmashrafe.com/download` | Always downloads the newest file |
-| `app.mahmudulmashrafe.com/admin` | Where you add, update and remove apps |
+| `app4arc.mahmudulmashrafe.com` | All your apps, each with its link |
+| `clipomac.app4arc.mahmudulmashrafe.com` | ClipoMac's own site |
+| `clipomac.app4arc.mahmudulmashrafe.com/download` | Always downloads the newest file |
+| `app4arc.mahmudulmashrafe.com/admin` | Where you add, update and remove apps |
 
 Files are stored in GitHub Releases. The app list and images are stored in the same GitHub repo, so there is no database.
 
@@ -28,12 +28,14 @@ Note the expiry date. When it expires, make a new one and replace `GITHUB_TOKEN`
 | `ADMIN_PASSWORD` | A password you choose, 12 characters or more |
 | `GITHUB_REPO` | `mahmudulmashrafe/app-files` |
 | `GITHUB_TOKEN` | The token from step 2 |
-| `ROOT_DOMAIN` | `app.mahmudulmashrafe.com` |
+| `ROOT_DOMAIN` | `app4arc.mahmudulmashrafe.com` |
 
 **4. Add the addresses.** In the Vercel project, open Settings → Domains and add both:
 
-- `app.mahmudulmashrafe.com`
-- `*.app.mahmudulmashrafe.com`
+- `app4arc.mahmudulmashrafe.com`
+- `*.app4arc.mahmudulmashrafe.com`
+
+The site used to be at `app.mahmudulmashrafe.com`. Keep that domain and `*.app.mahmudulmashrafe.com` in Vercel too, so old links are sent on to the new address.
 
 The second one covers every app you add later. It works without extra DNS records because the domain already uses Vercel's nameservers. Use the same Vercel account that holds the domain.
 
