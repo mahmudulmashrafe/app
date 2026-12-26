@@ -15,7 +15,7 @@ export default function About() {
         <div className="story">
           <div className="prose">
             <p>App4Arc is a software company in Dhaka, Bangladesh, started by <a href={FOUNDER}>Mahmudul Mashrafe</a>.</p>
-            <p>We look for small, everyday annoyances and build one app for each. Our first is <a href={siteUrl("clipomac", null)}>ClipoMac</a>. It remembers what you copy on your Mac, so you can find an earlier clip and use it again. <a href={siteUrl("tabomac", null)}>TaboMac</a> came next. It lets you switch between open windows the way Alt+Tab does on Windows.</p>
+            <p>We look for small, everyday annoyances and build one app for each. Our first is <a href={siteUrl("clipomac", null)}>ClipoMac</a>. It remembers what you copy on your Mac, so you can find an earlier clip and use it again. <a href={siteUrl("tabomac", null)}>TaboMac</a> came next. It lets you switch between open windows the way Alt+Tab does on Windows, and shows an app's windows when you point at it in the Dock.</p>
             <p>We would rather make a few apps well than many in a hurry. Each one gets its own site, and you can download it without making an account.</p>
           </div>
           <dl>
